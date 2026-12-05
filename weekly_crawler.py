@@ -32,6 +32,7 @@ DISCIPLINAS = {
     999: 3657, #Prática do Ensino Médio 2
     1002: 3679,
     1004: 3691,
+    1167: 4201, #Discreta
 }
 
 DELAY_ENTRE_ACESSOS = 5
