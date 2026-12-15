@@ -64,9 +64,26 @@ async def fazer_login():
         # ----------------------------------
 
         resposta = sessao.get(
-            LOGIN_URL,
-            timeout=30
+        LOGIN_URL,
+        timeout=30,
         )
+
+        if resposta.status_code == 403:
+
+            print("\n🚨 ACESSO NEGADO PELO SERVIDOR")
+
+            print("Status:", resposta.status_code)
+            print("URL:", resposta.url)
+
+            print("\nCabeçalhos da resposta:")
+
+            for chave, valor in resposta.headers.items():
+                print(f"{chave}: {valor}")
+
+            print("\nConteúdo da resposta:")
+            print(resposta.text[:2000])
+
+            resposta.raise_for_status()
 
         resposta.raise_for_status()
 
